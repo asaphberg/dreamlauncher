@@ -1,0 +1,91 @@
+{
+  "name": "dreamlauncher",
+  "version": "1.0.0",
+  "description": "Dreamlauncher — launcher para o PokeDream, com uma sessão do jogo e até 3 abas para outros sites",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check preload.js && node --check game-preload.js && node --check xp-panel-preload.js && node --check world-frame.js && node --check loot-sources.js && node --check mastery-catalog.js && node --check pokemon-hub.js && node --check pokemon-effectiveness.js && node --check combat-catalog.js && node --check rare-items.js && node --check item-catalog.js && node --check discord-notifications.js && node --check task-catalog.js && node --check kill-watch.js && node --check site-tabs.js && node --check xp-rate.js && node --check hunt-metrics.js && node --check hunt-performance.js && node --check codex-logic.js && node --check codex-bridge.js && node --check codex-pilot.js && node --check codex-service.js && node --check autoshop.js && node --check pilot-lock.js && node --check sidebar-data.js && node --check goals-logic.js && node --check goals-pilot.js && node --check goals-service.js",
+    "test": "node --test test/bag-mastery.test.js test/combat-catalog.test.js test/diagnostics.test.js test/discord-notifications.test.js test/hunt-hub.test.js test/hunt-metrics.test.js test/hunt-performance.test.js test/kill-watch.test.js test/loot-sources.test.js test/mastery-catalog.test.js test/pokemon-effectiveness.test.js test/pokemon-hub.test.js test/rare-items.test.js test/item-catalog.test.js test/site-tabs.test.js test/task-catalog.test.js test/ui-contract.test.js test/world-frame.test.js test/xp-rate.test.js test/codex.test.js test/codex-service.test.js test/autoshop.test.js test/goals.test.js test/sidebar.test.js",
+    "exe": "electron-builder --win portable --publish never",
+    "dist": "electron-builder --win nsis --publish never",
+    "dist:linux": "electron-builder --linux AppImage --publish never"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^44.0.0",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.dreamlauncher.app",
+    "productName": "Dreamlauncher",
+    "directories": {
+      "output": "dist"
+    },
+    "publish": null,
+    "files": [
+      "main.js",
+      "codex-logic.js",
+      "codex-bridge.js",
+      "codex-pilot.js",
+      "codex-service.js",
+      "autoshop.js",
+      "pilot-lock.js",
+      "sidebar-data.js",
+      "goals-logic.js",
+      "goals-pilot.js",
+      "goals-service.js",
+      "kill-watch.js",
+      "site-tabs.js",
+      "hunt-metrics.js",
+      "hunt-performance.js",
+      "world-frame.js",
+      "xp-rate.js",
+      "loot-sources.js",
+      "task-catalog.js",
+      "pokemon-hub.js",
+      "pokemon-effectiveness.js",
+      "combat-catalog.js",
+      "rare-items.js",
+      "item-catalog.js",
+      "discord-notifications.js",
+      "preload.js",
+      "game-preload.js",
+      "xp-panel-preload.js",
+      "app.html",
+      "config.html",
+      "xp-panel.html",
+      "assets/app-icon.png",
+      "sounds/**",
+      "LICENSE",
+      "mastery-catalog.js",
+      "assets/item-catalog.json",
+      "assets/mastery-requirements.json",
+      "assets/pokemon-combat.json",
+      "assets/codex-sources.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/app-icon.ico",
+      "artifactName": "Dreamlauncher-Windows-${arch}.${ext}"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/app-icon.png",
+      "category": "Utility",
+      "artifactName": "Dreamlauncher-Linux-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Dreamlauncher.exe"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Dreamlauncher"
+    }
+  }
+}

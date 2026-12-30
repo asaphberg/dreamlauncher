@@ -1,0 +1,13 @@
+node_modules/
+dist*/
+*.tmp
+.superdesign/
+.claude/
+.codex/
+
+# logs de build
+*.log
+
+# chaves e segredos — nunca commitar
+.env
+.env.*
